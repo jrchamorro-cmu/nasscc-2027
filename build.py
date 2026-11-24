@@ -28,8 +28,9 @@ THEMES = {
 
 # Confirmed invited speakers. Source: Jen Aitken's sheet "NASSC Invited speaker list for google
 # docs", column Accept Y/N, read 2026-09-23, plus the acceptance emails. Only firm acceptances
-# are listed; tentative replies (Chan, Nazar) and silent invitees (Powderly) stay off until they
-# confirm. Titles and departments are as entered in the sheet except where a speaker's own email
+# are listed; tentative replies (Chan, Nazar) stay off until they confirm. Added 2026-11-24:
+# Kelly Powderly (accepted by email 2026-10-05) and Luis R. De Jesús Báez (invited by Jen
+# 2026-10-19, accepted 2026-10-20; name and title from the Buffalo chemistry directory). Titles and departments are as entered in the sheet except where a speaker's own email
 # signature says otherwise (Zaikina: Associate Professor, signature 2026-09-14). Each speaker is
 # being asked to confirm their listing and send a photo.
 # Fields: name, title, department (or empty), institution, theme code, website (or empty), slug.
@@ -40,6 +41,8 @@ SPEAKERS = [
      "https://sites.mst.edu/amitava/", "choudhury-amitava"),
     ("Andrew (AJ) Craig", "R&amp;D Crystal Growth Engineer", "", "Northrop Grumman", "Xtal",
      "", "craig-andrew"),
+    ("Luis R. De Jesús Báez", "Assistant Professor", "Department of Chemistry", "University at Buffalo", "NRG",
+     "", "dejesus-luis"),
     ("James M. Hodges", "Assistant Professor", "Department of Chemistry", "Penn State University", "NRG",
      "https://www.hodgeschemistry.com/", "hodges-james"),
     ("Abishek K. Iyer", "Assistant Professor", "Department of Chemistry", "University of Manitoba", "NCS",
@@ -60,6 +63,8 @@ SPEAKERS = [
      "https://oliynyklab.github.io/", "oliynyk-anton"),
     ("Gordon G. C. Peterson", "Assistant Professor", "Department of Chemistry", "Haverford College", "ML",
      "https://sites.google.com/haverford.edu/petersonlab/home", "peterson-gordon"),
+    ("Kelly Powderly", "Assistant Professor", "Department of Chemistry", "Washington University in St. Louis", "QM",
+     "https://powderlylab.wustl.edu", "powderly-kelly"),
     ("Efrain E. Rodriguez", "Professor", "Department of Chemistry and Biochemistry", "University of Maryland", "NCS",
      "https://www.rodriguezgroupumd.com/", "rodriguez-efrain"),
     ("James Salvador", "Technical Fellow", "", "General Motors", "NRG",
