@@ -105,16 +105,18 @@ ORGANIZERS = [
 # The 1995 to 1999 hosts and the pre-1991 narrative come from G. J. Miller, Solid State
 # Sciences 182 (2026) 108496. The 1995 to 1999 organizers and the 1999 format come from
 # G. J. Miller, email to J. Chamorro, 2026-09-25; he gave no dates for those years.
+# 2011 and 2019 organizers: K. Kovnir, email to X. Gui, 2026-11-27 (2011 "may be with John Greedan";
+# Jen Aitken also named Mozharivskyj and/or Greedan, 2026-09-04). Lead organizer only is listed.
 HISTORY = [
     ("2027", "Duquesne University", "Pittsburgh, Pennsylvania", "July 25 to 28", "Jennifer Aitken, Xin Gui, Juan Chamorro"),
     ("2025", "Iowa State University", "Ames, Iowa", "July 28 to 31", "Julia Zaikina, Kirill Kovnir"),
     ("2023", "University of Calgary", "Calgary, Alberta", "August 2 to 4", "Michelle Dolgos, Simon Trudel, Venkataraman Thangadurai"),
     ("2021", "University of Southern California (online)", "", "July 28 to 30", "Brent Melot"),
-    ("2019", "Colorado School of Mines", "Golden, Colorado", "July 31 to August 2", ""),
+    ("2019", "Colorado School of Mines", "Golden, Colorado", "July 31 to August 2", "Eric Toberer"),
     ("2017", "University of California, Santa Barbara", "Santa Barbara, California", "August 16 to 19", "Ram Seshadri and the UCSB Materials Research Laboratory"),
     ("2015", "Florida State University", "Tallahassee, Florida", "May 22 to 24", "Michael Shatruk, Susan Latturner, Thomas Albrecht-Schmitt, Theo Siegrist"),
     ("2013", "Oregon State University", "Corvallis, Oregon", "June 23 to 26", "Mas Subramanian, Douglas Keszler"),
-    ("2011", "McMaster University", "Hamilton, Ontario", "June", ""),
+    ("2011", "McMaster University", "Hamilton, Ontario", "June", "Yurij Mozharivskyj"),
     ("2009", "The Ohio State University", "Columbus, Ohio", "June", "Patrick Woodward"),
     ("2007", "Texas A&amp;M University", "College Station, Texas", "May 17 to 19", "Timothy Hughbanks"),
     ("2005", "University of Notre Dame", "Notre Dame, Indiana", "May 26 to 28", "Slavi Sevov"),
@@ -189,7 +191,7 @@ table.facts td{padding-top:9px;padding-bottom:9px;white-space:nowrap}
 @media (max-width:600px){.pgrid{grid-template-columns:repeat(2,1fr);gap:20px 14px}}
 .pcard{margin:0}
 .portrait{width:100%;aspect-ratio:1/1;object-fit:cover;background:#e9e9e9}
-.portrait.empty{background:#eee}
+.portrait.empty{background:#e6ebf4;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:2.6rem;color:#1b2a4e;letter-spacing:.04em}
 .pcard figcaption{padding-top:7px;font-size:14px;color:#444;line-height:1.4}
 .pcard .nm{font-size:16px;font-weight:700;color:#222;display:block;margin-bottom:2px}
 .pcard .site{display:inline-block;margin-top:3px;font-size:13.5px}
@@ -204,6 +206,10 @@ footer p{margin:0 0 4px;max-width:none;text-align:left}
 footer p.credit{margin-top:8px;font-size:13px;color:#777}
 .slist{list-style:none;padding:0;margin:0 0 18px}
 .slist li{padding:7px 0;border-bottom:1px solid #e2e2e2;margin:0}
+.slist li.withthumb{display:flex;align-items:center;gap:18px}
+.thumb{width:96px;height:96px;flex:none;object-fit:cover;border-radius:2px;border:1px solid #d4d4d4;box-sizing:border-box}
+.thumb.none{background:#f4f6fa;display:flex;align-items:center;justify-content:center}
+.thumb.none img{width:64px;height:64px;opacity:.18}
 .slist b{color:#1b2a4e}
 .slist span{color:#555}
 .tba,table p{text-align:left}
@@ -227,7 +233,14 @@ TBA = '<span class="tba">To be announced</span>'
 def portrait(folder, slug, name):
     if (IMG / folder / f"{slug}.jpg").exists():
         return f'<img class="portrait" src="img/{folder}/{slug}.jpg" alt="{html.escape(name)}">'
-    return '<div class="portrait empty" aria-hidden="true"></div>'
+    return f'<div class="portrait empty" aria-hidden="true">{initials(name)}</div>'
+
+
+def initials(name):
+    words = [w for w in html.unescape(name).replace("(", " ").replace(")", " ").split() if w[0].isalpha() and not w.endswith(".")]
+    if not words:
+        return ""
+    return html.escape(words[0][0] + (words[-1][0] if len(words) > 1 else ""))
 
 
 def person(entry, folder):
@@ -299,13 +312,21 @@ def page(file, title, body):
 
 PAGES = {}
 
-# SHOW_PHOTOS = True switches the page back to the portrait grid once headshots are on disk.
-SHOW_PHOTOS = False
+# SHOW_PHOTOS = True puts a small photo beside each speaker in the list (dim logo if none on disk).
+SHOW_PHOTOS = True
 
 def speaker_line(e):
     name, title, dept, inst, theme, site, slug = e
     parts = [title] + ([dept] if dept else []) + [inst]
-    return f"<li><b>{name}</b>, <span>{', '.join(parts)}</span></li>"
+    text = f"<b>{name}</b>, <span>{', '.join(parts)}</span>"
+    if not SHOW_PHOTOS:
+        return f"<li>{text}</li>"
+    return f'<li class="withthumb">{thumb(slug, name)}<div>{text}</div></li>'
+
+def thumb(slug, name):
+    if (IMG / "speakers" / f"{slug}.jpg").exists():
+        return f'<img class="thumb" src="img/speakers/{slug}.jpg" alt="{html.escape(name)}">'
+    return '<div class="thumb none" aria-hidden="true"><img src="img/site/logo.png" alt=""></div>'
 
 def theme_lists():
     out = []
@@ -463,22 +484,7 @@ def theme_blocks():
             out.append(f'<div class="sect"><h3 style="margin-top:0">{name}</h3>{people_grid(group, "speakers")}</div>')
     return "".join(out)
 
-if SHOW_PHOTOS:
-    PAGES["speakers.html"] = ("Speakers", f"""
-<h2>Invited speakers</h2>
-<p>Confirmed invited speakers, listed by session theme. Invitations are still out, and this page is updated as replies arrive.</p>
-<div class="sect">
-<h3 style="margin-top:0">Opening talks, Sunday evening</h3>
-{people_grid(OPENING, "speakers")}
-</div>
-{theme_blocks()}
-<div class="sect">
-<h2>Workshops and panel</h2>
-<p>{TBA}</p>
-</div>
-""")
-else:
-    PAGES["speakers.html"] = ("Speakers", f"""
+PAGES["speakers.html"] = ("Speakers", f"""
 <h2>Invited speakers</h2>
 <p>Confirmed invited speakers, listed by session theme. Invitations are still out, and this page is updated as replies arrive.</p>
 <h3>Opening talks, Sunday evening</h3>
