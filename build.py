@@ -28,7 +28,8 @@ THEMES = {
 
 # Confirmed invited speakers. Source: Jen Aitken's sheet "NASSC Invited speaker list for google
 # docs", column Accept Y/N, read 2026-09-23, plus the acceptance emails. Only firm acceptances
-# are listed; tentative replies (Chan, Nazar) stay off until they confirm. Added 2026-11-24:
+# are listed. Julia Chan confirmed by email 2026-11-25 (photo from her Baylor bio page, at her request;
+# theme QM, the sheet's best fit). Linda Nazar: opening keynote per Jen's email of 2026-11-24, added 2026-12-01. Added 2026-11-24:
 # Kelly Powderly (accepted by email 2026-10-05) and Luis R. De Jesús Báez (invited by Jen
 # 2026-10-19, accepted 2026-10-20; name and title from the Buffalo chemistry directory). Titles and departments are as entered in the sheet except where a speaker's own email
 # signature says otherwise (Zaikina: Associate Professor, signature 2026-09-14). Each speaker is
@@ -37,6 +38,8 @@ THEMES = {
 SPEAKERS = [
     ("Gang Cao", "Professor", "Department of Physics", "University of Colorado Boulder", "QM",
      "https://www.colorado.edu/lab/cao/", "cao-gang"),
+    ("Julia Y. Chan", "Professor", "Department of Chemistry and Biochemistry", "Baylor University", "QM",
+     "https://sites.baylor.edu/julia_chan/bio/", "chan-julia"),
     ("Amitava Choudhury", "Associate Professor", "Department of Chemistry", "Missouri University of Science and Technology", "NRG",
      "https://sites.mst.edu/amitava/", "choudhury-amitava"),
     ("Andrew (AJ) Craig", "R&amp;D Crystal Growth Engineer", "", "Northrop Grumman", "Xtal",
@@ -86,10 +89,13 @@ SPEAKERS = [
 ]
 
 # Opening (keynote) talks on Sunday evening. Amy Prieto confirmed 2026-09-21 on Jen Aitken's
-# thread. Linda Nazar has a tentative yes (2026-09-11) and is added when she confirms.
+# thread. Linda Nazar added 2026-12-01: Jen's 2026-11-24 email has her keynote on the opening session;
+# title from her own short bio (sent 2026-11-25), photo taken from that bio.
 OPENING = [
     ("Amy L. Prieto", "Professor", "Department of Chemistry", "Colorado State University", None,
      "https://prietolab.colostate.edu/index.html", "prieto-amy"),
+    ("Linda F. Nazar", "Distinguished University Research Professor", "Department of Chemistry", "University of Waterloo", None,
+     "https://uwaterloo.ca/nazar-group/", "nazar-linda"),
 ]
 
 ORGANIZERS = [
